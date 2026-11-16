@@ -158,7 +158,10 @@ PLAN.md            Full design and decisions
 
 ## Deployment
 
-A Vercel project with this folder as its root. `vercel.json` sets the Singapore region, and Vercel's FastAPI preset sends
+**Hostinger VPS**: the service runs next to the API on the same server, with `uvicorn` on `127.0.0.1:8000` under PM2, and
+is never exposed to the internet. Follow [the backend's deploy guide](https://github.com/webnion/webnionbackend/tree/main/deploy/hostinger).
+
+**Vercel**: a Vercel project with this folder as its root. `vercel.json` sets the Singapore region, and Vercel's FastAPI preset sends
 every path to the app. Set `AGENT_SHARED_SECRET` in the project's environment variables.
 
 ## Contributing

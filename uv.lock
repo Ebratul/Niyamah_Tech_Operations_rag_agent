@@ -2001,6 +2001,7 @@ dependencies = [
     { name = "pinecone" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
+    { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
@@ -2008,7 +2009,6 @@ dev = [
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "ruff" },
-    { name = "uvicorn" },
 ]
 
 [package.metadata]
@@ -2033,6 +2033,7 @@ requires-dist = [
     { name = "pinecone", specifier = ">=10.3" },
     { name = "pydantic", specifier = ">=2.14" },
     { name = "pydantic-settings", specifier = ">=2.16" },
+    { name = "uvicorn", specifier = ">=0.38" },
 ]
 
 [package.metadata.requires-dev]
@@ -2040,7 +2041,6 @@ dev = [
     { name = "pytest", specifier = ">=9.2" },
     { name = "pytest-asyncio", specifier = ">=1.4" },
     { name = "ruff", specifier = ">=0.17" },
-    { name = "uvicorn", specifier = ">=0.38" },
 ]
 
 [[package]]

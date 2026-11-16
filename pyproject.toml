@@ -25,6 +25,8 @@ dependencies = [
     "openai>=3.49",
     "google-genai>=3.2",
     "pillow>=13.0",
+    # Runs the app on a server of its own (a VPS). Vercel does not need it, but it is small.
+    "uvicorn>=0.38",
 ]
 
 [dependency-groups]
@@ -32,7 +34,6 @@ dev = [
     "pytest>=9.2",
     "pytest-asyncio>=1.4",
     "ruff>=0.17",
-    "uvicorn>=0.38",
 ]
 
 [tool.pytest.ini_options]

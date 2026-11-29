@@ -19,9 +19,9 @@ from fastapi import HTTPException, Request
 
 from app.config import get_settings
 
-TIMESTAMP_HEADER = "x-webnion-timestamp"
-NONCE_HEADER = "x-webnion-nonce"
-SIGNATURE_HEADER = "x-webnion-signature"
+TIMESTAMP_HEADER = "x-niyamah-tech-operations-timestamp"
+NONCE_HEADER = "x-niyamah-tech-operations-nonce"
+SIGNATURE_HEADER = "x-niyamah-tech-operations-signature"
 
 _NONCE = re.compile(r"^[A-Za-z0-9_-]{16,64}$")
 _SIGNATURE = re.compile(r"^[0-9a-f]{64}$")

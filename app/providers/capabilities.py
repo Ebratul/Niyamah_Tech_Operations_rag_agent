@@ -58,7 +58,7 @@ async def run_test(request: ModelTestRequest) -> ModelTestResult:
             await _chat(request, result)
         elif request.kind == "embedding":
             embeddings = await build_embeddings(request.model)
-            vector = await embeddings.aembed_query("Webnion builds websites and apps.")
+            vector = await embeddings.aembed_query("Niyamah Tech Operations builds websites and apps.")
             result.answers = True
             result.dimension = len(vector)
         else:

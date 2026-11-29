@@ -46,7 +46,7 @@ async def ask(item: dict, documents: list[dict], model: dict) -> str:
             "messages": [{"role": "user", "content": item["question"]}],
             "chat_model": model,
             "retrieval": {"documents": documents},
-            "assistant": {"contact": {"email": "hello@webnion.com", "contact_url": f"/{item['locale']}/contact"}},
+            "assistant": {"contact": {"email": "hello@niyamah.com", "contact_url": f"/{item['locale']}/contact"}},
         }
     )
     parts = []

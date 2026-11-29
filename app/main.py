@@ -31,9 +31,9 @@ from app.schemas import (
 from app.security import verify_signature
 from app.tracing import traced
 
-logger = logging.getLogger("webnion.agent")
+logger = logging.getLogger("niyamah_tech_operations.agent")
 
-app = FastAPI(title="Webnion AI service", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="Niyamah Tech Operations AI service", docs_url=None, redoc_url=None, openapi_url=None)
 signed = [Depends(verify_signature)]
 
 

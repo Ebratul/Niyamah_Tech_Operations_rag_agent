@@ -93,7 +93,7 @@ class FakePinecone:
         return self.indexes.setdefault(name, FakeIndex())
 
 
-CONFIG = PineconeConfig(api_key="pc-test", index="webnion")
+CONFIG = PineconeConfig(api_key="pc-test", index="niyamah-tech-operations")
 
 
 async def test_store_creates_updates_and_deletes():
@@ -102,12 +102,12 @@ async def test_store_creates_updates_and_deletes():
     store = PineconeStore(CONFIG, embeddings, client=client)
     long = Document(type="service", id="web", locale="en", title="Web", url="/en/services/web", text="word " * 2000)
     result = await store.upsert([long], replace_all=True)
-    assert client.created == {"webnion": 16}
+    assert client.created == {"niyamah-tech-operations": 16}
     assert result["passages"] > 1
 
     short = long.model_copy(update={"text": "Now a short page"})
     await PineconeStore(CONFIG, embeddings, client=client).upsert([short])
-    assert list(client.indexes["webnion"].data["en"]) == ["service:web:en:0"]
+    assert list(client.indexes["niyamah-tech-operations"].data["en"]) == ["service:web:en:0"]
 
     found = await PineconeStore(CONFIG, embeddings, client=client).search("Web\n\nNow a short page", "en")
     assert found and found[0].url == "/en/services/web"
@@ -122,7 +122,7 @@ async def test_store_refuses_a_dimension_mismatch():
     from app.providers.errors import ProviderError
 
     client = FakePinecone()
-    client.created["webnion"] = 1536
+    client.created["niyamah-tech-operations"] = 1536
     store = PineconeStore(CONFIG, HashingEmbeddings(16), client=client)
     with pytest.raises(ProviderError):
         await store.upsert([Document(type="faq", id="a", locale="en", title="t", text="hello")])

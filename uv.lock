@@ -1977,7 +1977,7 @@ wheels = [
 ]
 
 [[package]]
-name = "webnion-rag-agent"
+name = "niyamah-tech-operations-rag-agent"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

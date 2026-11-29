@@ -36,9 +36,9 @@ def signed_headers(path: str, body: bytes, *, timestamp: int | None = None, nonc
     once = nonce or secrets.token_urlsafe(18)
     return {
         "content-type": "application/json",
-        "x-webnion-timestamp": stamp,
-        "x-webnion-nonce": once,
-        "x-webnion-signature": signature_for(secret, stamp, once, "POST", path, body),
+        "x-niyamah-tech-operations-timestamp": stamp,
+        "x-niyamah-tech-operations-nonce": once,
+        "x-niyamah-tech-operations-signature": signature_for(secret, stamp, once, "POST", path, body),
     }
 
 

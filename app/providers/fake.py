@@ -54,7 +54,7 @@ class FakeChatModel(BaseChatModel):
 
     @property
     def _llm_type(self) -> str:
-        return "webnion-fake"
+        return "niyamah-tech-operations-fake"
 
     def bind_tools(self, tools: Any, **kwargs: Any) -> "FakeChatModel":
         names = [getattr(tool, "name", None) or getattr(tool, "__name__", "tool") for tool in tools]

@@ -1,6 +1,6 @@
-# Webnion AI Agent: Plan
+# Niyamah Tech Operations AI Agent: Plan
 
-The AI service for the Webnion website. It answers visitors' questions about Webnion, takes inquiries from the chat, and helps
+The AI service for the Niyamah Tech Operations website. It answers visitors' questions about Niyamah Tech Operations, takes inquiries from the chat, and helps
 the team write blog posts with pictures. It is written in Python with LangChain and LangGraph, traced with LangSmith, and
 searches the site's content through Pinecone.
 
@@ -12,7 +12,7 @@ Taken with the owner on 2026-11-12:
 
 | Question | Decision |
 | --- | --- |
-| What the chatbot on the public site does | Answers questions about Webnion from the site's own content (RAG) and can send an inquiry from the chat. It does **not** write blogs or make pictures for visitors, because that costs money per use and invites abuse. |
+| What the chatbot on the public site does | Answers questions about Niyamah Tech Operations from the site's own content (RAG) and can send an inquiry from the chat. It does **not** write blogs or make pictures for visitors, because that costs money per use and invites abuse. |
 | Where generated blogs go | A new Blog section on the website (`/en/blog`, `/bn/blog`). The AI writes a **draft**; an admin reviews and edits it, then publishes. |
 | Which AI provider | Any provider. In the admin panel the owner picks a provider, types a model name and pastes an API key. LangChain connects to it. Hugging Face is one of the providers, and an OpenAI-compatible option with a base address covers providers not in the list. |
 | Where the Python service runs | Vercel, in the same Singapore region as the API. |
@@ -46,7 +46,7 @@ Every change is written to the existing Activity Log.
 Visitor's browser ─┐                                         ┌─> LLM providers (OpenAI, Anthropic, Google, Hugging Face, ...)
                    │                                         ├─> Picture providers (OpenAI, Google, Hugging Face)
 Admin's browser ───┼─> Next.js site ─> Express API ─> AI service (this repo, FastAPI + LangGraph)
-                   │   (webnion_frontend) (webnion_backend)   ├─> Pinecone (search index)
+                   │   (Niyamah_Tech_Operations_frontend) (Niyamah_Tech_Operations_backend)   ├─> Pinecone (search index)
                    │                       │                 └─> LangSmith (traces)
                    │                       └─> MySQL (Aiven): AI settings, blogs, usage, chat leads
                    └─> Vercel Blob (generated pictures, saved by the Express API)
@@ -170,7 +170,7 @@ Step 2  approved outline ─> write_sections ─> edit ─> seo ─> picture_pro
   stay in memory on a serverless function. This is human-in-the-loop without a checkpointer.
 - **write_sections** writes in the site's article format: headings, paragraphs, lists and pictures. That format already
   exists for case studies, so the blog editor in the admin panel can reuse it.
-- **edit** checks flow, repetition and claims about Webnion against the retrieved site content. It must not invent prices,
+- **edit** checks flow, repetition and claims about Niyamah Tech Operations against the retrieved site content. It must not invent prices,
   clients or results.
 - **seo** writes the title, URL slug, meta description and tags.
 - **make_pictures** makes one cover and one picture per main section, up to the admin's limit. The Express API stores them in
@@ -197,7 +197,7 @@ Step 2  approved outline ─> write_sections ─> edit ─> seo ─> picture_pro
 
 ## 7. Changes in the other two repos
 
-### webnion_backend (Express, MySQL)
+### Niyamah_Tech_Operations_backend (Express, MySQL)
 
 - `AiSettings`: one row with the on/off switches, placements, limits, prompts, and the provider, model and **encrypted** key
   for each job. Keys use AES-256-GCM with `AI_SECRETS_KEY` from the environment. They are never sent back to the browser,
@@ -215,7 +215,7 @@ Step 2  approved outline ─> write_sections ─> edit ─> seo ─> picture_pro
 - Rate limits for public chat: per visitor per minute and per day. A daily cap stops all public chat when reached.
 - Activity Log entries for AI settings changes, every generated draft, publishing and index rebuilds.
 
-### webnion_frontend (Next.js)
+### Niyamah_Tech_Operations_frontend (Next.js)
 
 - **Chat widget** on the public site: a round button next to WhatsApp that opens a chat panel. It shows only when the admin
   has it on and placed on the site. Bangla and English, keyboard friendly, works on phones, respects reduced motion.
@@ -227,7 +227,7 @@ Step 2  approved outline ─> write_sections ─> edit ─> seo ─> picture_pro
 ## 8. This repository's layout
 
 ```
-webnion_rag_agent/
+Niyamah_Tech_Operations_rag_agent/
   api/index.py                Vercel entry point, exposes the FastAPI app
   app/
     main.py                   FastAPI app, routes, error handling
@@ -276,7 +276,7 @@ Endpoints, all signed by the Express API:
 - **Public chat**:
   - rate limits and a daily cap,
   - a message length limit,
-  - answers limited to Webnion topics,
+  - answers limited to Niyamah Tech Operations topics,
   - inquiries sent only after the visitor confirms.
 - **Base addresses** for OpenAI-compatible providers must be public `https://` addresses (section 4.3).
 - **Prompt injection**: site content and visitor text are passed as data in clearly marked blocks. The only action the public

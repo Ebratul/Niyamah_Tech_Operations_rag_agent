@@ -1,6 +1,6 @@
-# Webnion AI Agent
+# Niyamah Tech Operations AI Agent
 
-The AI service behind the **[Webnion](https://webnion.com)** website: the chat assistant on the site and in the admin
+The AI service behind the **[Niyamah Tech Operations](https://niyamah.com)** website: the chat assistant on the site and in the admin
 panel, the blog writer in AI Studio, picture generation and the search index the assistant answers from. Built with
 Python, FastAPI, LangChain, LangGraph, LangSmith and Pinecone, and deployed on Vercel.
 
@@ -10,13 +10,13 @@ Python, FastAPI, LangChain, LangGraph, LangSmith and Pinecone, and deployed on V
 ![Pinecone](https://img.shields.io/badge/Pinecone-vector_search-000000)
 ![Ruff](https://img.shields.io/badge/code_style-ruff-D7FF64?logo=ruff&logoColor=black)
 
-## The Webnion Platform
+## The Niyamah Tech Operations Platform
 
 | Repository | Role |
 | --- | --- |
-| [webnionfrontend](https://github.com/webnion/webnionfrontend) | Public website and admin panel, Next.js on Vercel |
-| [webnionbackend](https://github.com/webnion/webnionbackend) | REST API, Express + Prisma + MySQL |
-| **webnion_rag_agent** (this one) | AI service: chat assistant, blog writer, search index |
+| [Niyamah_Tech_Operations_frontend](https://github.com/Ebratul/Niyamah_Tech_Operations_frontend) | Public website and admin panel, Next.js on Vercel |
+| [Niyamah_Tech_Operations_backend](https://github.com/Ebratul/Niyamah_Tech_Operations_backend) | REST API, Express + Prisma + MySQL |
+| **Niyamah_Tech_Operations_rag_agent** (this one) | AI service: chat assistant, blog writer, search index |
 
 ```mermaid
 flowchart LR
@@ -159,7 +159,7 @@ PLAN.md            Full design and decisions
 ## Deployment
 
 **Hostinger VPS**: the service runs next to the API on the same server, with `uvicorn` on `127.0.0.1:8000` under PM2, and
-is never exposed to the internet. Follow [the backend's deploy guide](https://github.com/webnion/webnionbackend/tree/main/deploy/hostinger).
+is never exposed to the internet. Follow [the backend's deploy guide](https://github.com/Ebratul/Niyamah_Tech_Operations_backend/tree/main/deploy/hostinger).
 
 **Vercel**: a Vercel project with this folder as its root. `vercel.json` sets the Singapore region, and Vercel's FastAPI preset sends
 every path to the app. Set `AGENT_SHARED_SECRET` in the project's environment variables.
@@ -171,4 +171,4 @@ every path to the app. Set `AGENT_SHARED_SECRET` in the project's environment va
 
 ## License
 
-Proprietary. © Webnion. All rights reserved.
+Proprietary. © Niyamah Tech Operations. All rights reserved.

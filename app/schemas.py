@@ -66,7 +66,7 @@ class PineconeConfig(Strict):
 
 class LangSmithConfig(Strict):
     api_key: SecretStr = Field(max_length=500)
-    project: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)] = "webnion"
+    project: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)] = "niyamah-tech-operations"
 
 
 class Document(Strict):
@@ -105,7 +105,7 @@ class Contact(Strict):
 
 
 class AssistantSettings(Strict):
-    site_name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)] = "Webnion"
+    site_name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)] = "Niyamah Tech Operations"
     name: Annotated[str, StringConstraints(strip_whitespace=True, max_length=60)] = ""
     tone: Annotated[str, StringConstraints(strip_whitespace=True, max_length=400)] = ""
     allow_inquiry: bool = True
@@ -187,7 +187,7 @@ class OutlineRequest(Strict):
     brief: BlogBrief
     writing_model: ChatModelConfig
     retrieval: Retrieval = Field(default_factory=Retrieval)
-    site_name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)] = "Webnion"
+    site_name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)] = "Niyamah Tech Operations"
     langsmith: LangSmithConfig | None = None
 
 

@@ -1,7 +1,7 @@
 [project]
-name = "webnion-rag-agent"
+name = "niyamah-tech-operations-rag-agent"
 version = "0.1.0"
-description = "AI service for the Webnion website: site assistant, blog writer and search index"
+description = "AI service for the Niyamah Tech Operations website: site assistant, blog writer and search index"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
